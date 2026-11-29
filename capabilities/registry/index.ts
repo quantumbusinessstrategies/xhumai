@@ -38,5 +38,14 @@ export const capabilities: Capability[] = [
     endpoint: "/api/capabilities/savor-extractor",
     inputSchema: { type: "text" },
     outputSchema: { type: "object", properties: { savors: "array", gaps: "string[]" } }
+  },
+  {
+    id: "margin-extractor",
+    name: "Margin Extractor",
+    description: "Surface slack, buffers, unclaimed time, and unused capacity so work does not consume every available minute by default and reclaimed hours have room to become living more",
+    category: "productivity",
+    endpoint: "/api/capabilities/margin-extractor",
+    inputSchema: { type: "text" },
+    outputSchema: { type: "object", properties: { margins: "array", gaps: "string[]" } }
   }
 ];

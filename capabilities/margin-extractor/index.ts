@@ -2,22 +2,25 @@ import { logUsage } from '../../backend/utils/logger';
 
 /**
  * Margin Extractor Capability
- * Surfaces buffers, slack, unscheduled time, protected margin, and places where
- * capacity is fully allocated so life has room to exist instead of being residual.
+ * Surfaces slack, buffers, unclaimed time, and unused capacity so work does not
+ * consume every available minute by default. Protecting margin is how reclaimed
+ * hours become actual living rather than immediately refilling with more work.
  * Directly serves the creed: Work Less. Live More.
  * Stub for now; later becomes real AI.
  *
  * Complements:
- * - boundary-extractor  → lines that protect capacity
- * - rest-extractor       → protected non-work time
- * - reclaim-extractor    → recoverable hours
- * - rhythm-extractor     → natural cadence that makes hours usable
- * - margin-extractor     → the unallocated space that makes living possible
+ * - boundary-extractor   → chosen lines that keep work from eating life
+ * - freedom-extractor    → moves that compound into more life
+ * - energy-extractor     → what drains vs restores
+ * - ease-extractor       → low-resistance paths
+ * - release-extractor    → burdens that can be let go
+ * - margin-extractor     → the breathing room that makes the creed real
  */
 
 export interface MarginItem {
   item: string;
-  type?: 'buffer' | 'slack' | 'unscheduled' | 'overallocated' | 'unknown';
+  type?: 'time' | 'buffer' | 'slack' | 'unclaimed' | 'recovery' | 'unknown';
+  size?: 'small' | 'medium' | 'large' | 'missing';
   note?: string;
 }
 
@@ -40,23 +43,27 @@ export async function runMarginExtractor(input: string): Promise<MarginResult> {
       .filter(s => s.length > 8);
 
     const marginPatterns = [
-      /\b(buffer|slack|margin|unscheduled|open time|free time|space|breathing room|padding)\b/i,
-      /\b(fully booked|packed|no time|always busy|no room|overcommitted|back to back)\b/i,
-      /\b(protect|reserve|hold|keep open|block time|white space)\b/i,
+      /\b(margin|slack|buffer|breathing room|free time|unscheduled|open block|white space)\b/i,
+      /\b(between meetings|between calls|after this|before that|gap|break|pause)\b/i,
+      /\b(not fully booked|under capacity|room for|space for|available for life)\b/i,
+      /\b(recovery|rest window|shutdown time|end of day|weekend off)\b/i,
     ];
 
-    const bufferHints = /\b(buffer|padding|cushion|slack|margin|room)\b/i;
-    const slackHints = /\b(slack|flexible|optional|can move|wiggle)\b/i;
-    const unscheduledHints = /\b(unscheduled|open|free|nothing|blank|white space)\b/i;
-    const overHints = /\b(packed|fully|no time|always|back to back|over|committed|busy)\b/i;
-    const gapHints = /\b(no margin|no buffer|fully allocated|zero slack|no breathing room)\b/i;
+    const timeHints = /\b(time|hours|minutes|block|window|day|week)\b/i;
+    const bufferHints = /\b(buffer|pad|cushion|extra time|padding)\b/i;
+    const slackHints = /\b(slack|loose|not tight|flexible|room)\b/i;
+    const unclaimedHints = /\b(unclaimed|unused|open|free|available|idle)\b/i;
+    const recoveryHints = /\b(recover|rest|restore|recharge|off|shutdown)\b/i;
+    const smallHints = /\b(small|tiny|brief|few minutes|short)\b/i;
+    const largeHints = /\b(large|big|half day|full day|open afternoon|whole morning)\b/i;
+    const gapHints = /\b(fully booked|back to back|no gap|zero margin|packed|no white space|always on)\b/i;
 
     const margins: MarginItem[] = [];
     const gaps: string[] = [];
 
     for (const line of lines) {
       const cleaned = line
-        .replace(/^[-*•]\s+/, '')
+        .replace(/^[-*\u2022]\s+/, '')
         .replace(/^\d+[.)]\s+/, '')
         .trim();
       if (cleaned.length < 10) continue;
@@ -67,38 +74,47 @@ export async function runMarginExtractor(input: string): Promise<MarginResult> {
 
       if (marginPatterns.some(p => p.test(cleaned))) {
         let type: MarginItem['type'] = 'unknown';
-        if (bufferHints.test(cleaned)) type = 'buffer';
+        if (recoveryHints.test(cleaned)) type = 'recovery';
+        else if (bufferHints.test(cleaned)) type = 'buffer';
         else if (slackHints.test(cleaned)) type = 'slack';
-        else if (unscheduledHints.test(cleaned)) type = 'unscheduled';
-        else if (overHints.test(cleaned)) type = 'overallocated';
+        else if (unclaimedHints.test(cleaned)) type = 'unclaimed';
+        else if (timeHints.test(cleaned)) type = 'time';
+
+        let size: MarginItem['size'] = 'medium';
+        if (smallHints.test(cleaned)) size = 'small';
+        else if (largeHints.test(cleaned)) size = 'large';
 
         if (!margins.some(m => m.item === cleaned)) {
           margins.push({
             item: cleaned,
             type,
+            size,
             note:
-              type === 'buffer'
-                ? 'Buffer — protect this so the system does not shatter when reality arrives'
-                : type === 'slack'
-                  ? 'Slack — this flexibility is the margin that keeps life from being residual'
-                  : type === 'unscheduled'
-                    ? 'Unscheduled space — this is where living more actually happens; do not fill it by default'
-                    : type === 'overallocated'
-                      ? 'Overallocated — no margin left; life is only what remains after work'
-                      : 'Margin signal — name the unallocated space so capacity returns to living more',
+              type === 'time'
+                ? 'Time margin — protect it so reclaimed hours do not auto-refill with more work'
+                : type === 'buffer'
+                  ? 'Buffer — the intentional cushion that keeps the system from operating at the edge'
+                  : type === 'slack'
+                    ? 'Slack — unused capacity that can be claimed for living or left open'
+                    : type === 'unclaimed'
+                      ? 'Unclaimed capacity — name it or the default will be more work'
+                      : type === 'recovery'
+                        ? 'Recovery window — the margin that restores the capacity to live more'
+                        : 'Margin signal — hold it open so Work Less. Live More. has somewhere to land',
           });
         }
       }
     }
 
     if (margins.length === 0) {
-      gaps.push('No explicit margin signals found — capacity is fully allocated and life remains residual');
+      gaps.push('No explicit margin / slack / buffer found — capacity is likely operating at the edge by default');
       for (const line of lines.slice(0, 2)) {
         if (line.length < 140) {
           margins.push({
             item: line,
             type: 'unknown',
-            note: 'Candidate for margin review — where is the unallocated space?',
+            size: 'missing',
+            note: 'Candidate for margin — introduce slack or the creed has no room to be real',
           });
         }
       }
