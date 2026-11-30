@@ -47,5 +47,14 @@ export const capabilities: Capability[] = [
     endpoint: "/api/capabilities/margin-extractor",
     inputSchema: { type: "text" },
     outputSchema: { type: "object", properties: { margins: "array", gaps: "string[]" } }
+  },
+  {
+    id: "senses-extractor",
+    name: "Senses Extractor",
+    description: "Surface moments of sensory presence, embodied attention, and direct experience so reclaimed capacity is invested in actual living more rather than remaining abstract or mental",
+    category: "productivity",
+    endpoint: "/api/capabilities/senses-extractor",
+    inputSchema: { type: "text" },
+    outputSchema: { type: "object", properties: { senses: "array", gaps: "string[]" } }
   }
 ];
