@@ -57,4 +57,14 @@ export const capabilities: Capability[] = [
     inputSchema: { type: "text" },
     outputSchema: { type: "object", properties: { senses: "array", gaps: "string[]" } }
   }
+  ,
+  {
+    id: "inhabit-extractor",
+    name: "Inhabit Extractor",
+    description: "Surface ways reclaimed capacity, freed hours, and open space can be inhabited so that live more becomes concrete presence rather than an empty calendar or deferred intention",
+    category: "productivity",
+    endpoint: "/api/capabilities/inhabit-extractor",
+    inputSchema: { type: "text" },
+    outputSchema: { type: "object", properties: { inhabits: "array", gaps: "string[]" } }
+  }
 ];
