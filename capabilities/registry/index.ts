@@ -67,4 +67,14 @@ export const capabilities: Capability[] = [
     inputSchema: { type: "text" },
     outputSchema: { type: "object", properties: { inhabits: "array", gaps: "string[]" } }
   }
+  ,
+  {
+    id: "pause-extractor",
+    name: "Pause Extractor",
+    description: "Surface opportunities, conditions, and defaults around intentional pause so work does not run continuously and reclaimed capacity can become living more rather than immediately being refilled",
+    category: "productivity",
+    endpoint: "/api/capabilities/pause-extractor",
+    inputSchema: { type: "text" },
+    outputSchema: { type: "object", properties: { pauses: "array", gaps: "string[]" } }
+  }
 ];

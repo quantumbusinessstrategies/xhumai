@@ -12,3 +12,5 @@ inhabit-extractor — Inhabit Extractor: surface ways reclaimed capacity can be 
 1. Every capability logs usage.
 2. New capabilities are registered in capabilities/registry/index.ts.
 3. Intent classifier routes natural language toward the right capability.
+
+pause-extractor — Pause Extractor: surface intentional pauses so reclaimed capacity is not immediately refilled and living more has room to occur.
