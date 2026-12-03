@@ -67,4 +67,14 @@ export const capabilities: Capability[] = [
     inputSchema: { type: "text" },
     outputSchema: { type: "object", properties: { inhabits: "array", gaps: "string[]" } }
   }
+,
+  {
+    id: "breath-extractor",
+    name: "Breath Extractor",
+    description: "Surface breathing practices, intentional pauses, and physiological resets that restore nervous-system capacity so reclaimed hours can actually be lived rather than spent in residual stress or automatic work mode.",
+    category: "productivity",
+    endpoint: "/api/capabilities/breath-extractor",
+    inputSchema: { type: "text" },
+    outputSchema: { type: "object", properties: { breaths: "array", gaps: "string[]" } }
+  }
 ];
