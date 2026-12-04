@@ -11,6 +11,7 @@ Every asset compounds.
 | yield-extractor | Yield Extractor | productivity | stub (logging live) |
 | flow-extractor | Flow Extractor | productivity | stub (logging live) |
 | recovery-extractor | Recovery Extractor | productivity | stub (logging live) |
+| play-extractor | Play Extractor | productivity | stub (logging live) |
 
 ## Design Rules
 
@@ -26,3 +27,4 @@ Every asset compounds.
 - **Yield Extractor** → further investment stops where returns diminish
 - **Flow Extractor** → reclaimed capacity invested in effortless engagement
 - **Recovery Extractor** → reclaimed capacity invested in restoration so living more is sustainable
+- **Play Extractor** → reclaimed capacity invested in curiosity and non-productive joy so living more is not only recovery or flow

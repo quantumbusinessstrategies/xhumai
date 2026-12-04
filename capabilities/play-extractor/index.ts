@@ -2,22 +2,21 @@ import { logUsage } from '../../backend/utils/logger';
 
 /**
  * Play Extractor Capability
- * Surfaces moments of play, fun, unstructured joy, creative play, games,
- * and activities done for their own sake so reclaimed hours have a destination
- * of actual living more — not merely less work.
+ * Surfaces opportunities for play, curiosity, non-productive engagement, and joyful experimentation
+ * so reclaimed capacity is invested in actual living more rather than only optimized or recovered work capacity.
+ * Directly serves the creed: Work Less. Live More.
  * Stub for now; later becomes real AI.
  *
  * Complements:
- * - presence-extractor  → people, body, place, unstructured time
- * - aliveness-extractor → what makes life feel fully lived
- * - wonder-extractor    → awe, curiosity, expansive discovery
- * - rest-extractor      → recovery and non-work time
- * - play-extractor      → the active, joyful use of reclaimed capacity
+ * - savor-extractor      → lingering in moments
+ * - delight-extractor    → sources of delight
+ * - flow-extractor       → immersive engagement
+ * - recovery-extractor   → restoration so play is possible
  */
 
 export interface PlayItem {
   item: string;
-  kind?: 'play' | 'fun' | 'creative' | 'game' | 'unstructured' | 'missing' | 'unknown';
+  type?: 'curiosity' | 'game' | 'experiment' | 'joy' | 'unknown';
   note?: string;
 }
 
@@ -40,15 +39,16 @@ export async function runPlayExtractor(input: string): Promise<PlayResult> {
       .filter(s => s.length > 8);
 
     const playPatterns = [
-      /\b(play|playing|fun|joy|enjoy|laugh|laughter|game|games|hobby|hobbies|creative|create|draw|music|dance|explore|adventure|curiosity|wonder|delight|pleasure|spontaneous|unstructured)\b/i,
-      /\b(just for fun|for the joy|no purpose|no goal|playful|playfulness|leisure|recreation)\b/i,
+      /\b(play|playing|game|fun|curious|curiosity|experiment|tinker|explore|wonder|joy|laugh)\b/i,
+      /\b(hobby|creative|make|build for fun|no goal|just because|unstructured)\b/i,
+      /\b(too serious|all work|no fun|no play|always productive|no time to play)\b/i,
     ];
 
-    const playHints = /\b(play|playing|game|games|hobby)\b/i;
-    const funHints = /\b(fun|joy|enjoy|laugh|delight|pleasure)\b/i;
-    const creativeHints = /\b(creative|create|draw|music|art|write|make)\b/i;
-    const unstructuredHints = /\b(unstructured|spontaneous|no plan|wander|explore|curiosity)\b/i;
-    const gapHints = /\b(no time for fun|too busy|all work|no play|haven't played|lost the joy|serious)\b/i;
+    const curiosityHints = /\b(curious|wonder|explore|question|what if)\b/i;
+    const gameHints = /\b(game|play|fun|laugh|silly)\b/i;
+    const experimentHints = /\b(experiment|tinker|try|prototype|make)\b/i;
+    const joyHints = /\b(joy|delight|happy|smile|light)\b/i;
+    const gapHints = /\b(no play|too serious|all work|no fun|no time to play|always productive)\b/i;
 
     const plays: PlayItem[] = [];
     const gaps: string[] = [];
@@ -65,38 +65,39 @@ export async function runPlayExtractor(input: string): Promise<PlayResult> {
       }
 
       if (playPatterns.some(p => p.test(cleaned))) {
-        if (!plays.some(p => p.item === cleaned)) {
-          let kind: PlayItem['kind'] = 'unknown';
-          if (playHints.test(cleaned)) kind = 'play';
-          else if (funHints.test(cleaned)) kind = 'fun';
-          else if (creativeHints.test(cleaned)) kind = 'creative';
-          else if (/\b(game|games)\b/i.test(cleaned)) kind = 'game';
-          else if (unstructuredHints.test(cleaned)) kind = 'unstructured';
+        let type: PlayItem['type'] = 'unknown';
+        if (curiosityHints.test(cleaned)) type = 'curiosity';
+        else if (gameHints.test(cleaned)) type = 'game';
+        else if (experimentHints.test(cleaned)) type = 'experiment';
+        else if (joyHints.test(cleaned)) type = 'joy';
 
+        if (!plays.some(p => p.item === cleaned)) {
           plays.push({
             item: cleaned,
-            kind,
+            type,
             note:
-              kind === 'play'
-                ? 'Active play — keep it visible so capacity has somewhere alive to go'
-                : kind === 'fun' || kind === 'creative'
-                  ? 'Joy or creative play — a destination for reclaimed hours'
-                  : kind === 'unstructured'
-                    ? 'Unstructured time — protect it from being filled'
-                    : 'Play signal — aim reclaimed capacity here',
+              type === 'curiosity'
+                ? 'Curiosity to follow — protect unstructured time so living more includes wonder'
+                : type === 'game'
+                  ? 'Play opportunity — schedule non-goal time so capacity is not only recovered or optimized'
+                  : type === 'experiment'
+                    ? 'Low-stakes experiment — name it so reclaimed hours become lived exploration'
+                    : type === 'joy'
+                      ? 'Joy signal — surface it so living more is not deferred to after all the work'
+                      : 'Play signal — surface the chance for non-productive engagement so life is more than capacity management',
           });
         }
       }
     }
 
     if (plays.length === 0) {
-      gaps.push('No explicit play or joy signals found — reclaimed hours risk remaining empty or being refilled with more work');
+      gaps.push('No explicit play or curiosity signals found — reclaimed capacity may stay in recovery or work mode');
       for (const line of lines.slice(0, 2)) {
         if (line.length < 140) {
           plays.push({
             item: line,
-            kind: 'missing',
-            note: 'Candidate for a play destination — name what living more looks like here',
+            type: 'unknown',
+            note: 'Candidate for play review — check whether this can become unstructured engagement rather than more optimization',
           });
         }
       }

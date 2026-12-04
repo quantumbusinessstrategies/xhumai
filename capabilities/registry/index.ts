@@ -45,6 +45,15 @@ export const capabilities: Capability[] = [
     endpoint: "/api/capabilities/recovery-extractor",
     inputSchema: { type: "text" },
     outputSchema: { type: "object", properties: { recoveries: "array", gaps: "string[]" } }
+  },
+  {
+    id: "play-extractor",
+    name: "Play Extractor",
+    description: "Surface opportunities for play, curiosity, non-productive engagement, and joyful experimentation so reclaimed capacity is invested in actual living more rather than only optimized or recovered capacity",
+    category: "productivity",
+    endpoint: "/api/capabilities/play-extractor",
+    inputSchema: { type: "text" },
+    outputSchema: { type: "object", properties: { plays: "array", gaps: "string[]" } }
   }
 ];
 
