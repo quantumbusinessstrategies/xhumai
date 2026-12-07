@@ -54,6 +54,15 @@ export const capabilities: Capability[] = [
     endpoint: "/api/capabilities/play-extractor",
     inputSchema: { type: "text" },
     outputSchema: { type: "object", properties: { plays: "array", gaps: "string[]" } }
+  },
+  {
+    id: "wonder-extractor",
+    name: "Wonder Extractor",
+    description: "Surface sources of wonder, curiosity, exploratory living, and moments of awe so reclaimed capacity is invested in actual aliveness rather than default productivity or empty recovery",
+    category: "productivity",
+    endpoint: "/api/capabilities/wonder-extractor",
+    inputSchema: { type: "text" },
+    outputSchema: { type: "object", properties: { wonders: "array", gaps: "string[]" } }
   }
 ];
 
