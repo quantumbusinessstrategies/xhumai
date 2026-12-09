@@ -54,6 +54,15 @@ export const capabilities: Capability[] = [
     endpoint: "/api/capabilities/play-extractor",
     inputSchema: { type: "text" },
     outputSchema: { type: "object", properties: { plays: "array", gaps: "string[]" } }
+  },
+  {
+    id: "stillness-extractor",
+    name: "Stillness Extractor",
+    description: "Surface opportunities for stillness, silence, non-doing, and deliberate pause so reclaimed capacity is not immediately refilled and living more can include rest and presence",
+    category: "productivity",
+    endpoint: "/api/capabilities/stillness-extractor",
+    inputSchema: { type: "text" },
+    outputSchema: { type: "object", properties: { stillnesses: "array", gaps: "string[]" } }
   }
 ];
 
