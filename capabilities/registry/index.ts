@@ -63,6 +63,15 @@ export const capabilities: Capability[] = [
     endpoint: "/api/capabilities/stillness-extractor",
     inputSchema: { type: "text" },
     outputSchema: { type: "object", properties: { stillnesses: "array", gaps: "string[]" } }
+  },
+  {
+    id: "gratitude-extractor",
+    name: "Gratitude Extractor",
+    description: "Surface moments, people, conditions, and experiences to be grateful for so reclaimed capacity is invested in appreciation and living more rather than only in optimization or recovery",
+    category: "productivity",
+    endpoint: "/api/capabilities/gratitude-extractor",
+    inputSchema: { type: "text" },
+    outputSchema: { type: "object", properties: { gratitudes: "array", gaps: "string[]" } }
   }
 ];
 
