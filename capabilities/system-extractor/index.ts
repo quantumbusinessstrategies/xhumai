@@ -2,27 +2,30 @@ import { logUsage } from '../../backend/utils/logger';
 
 /**
  * System Extractor Capability
- * Surfaces recurring systems, processes, structural patterns, and leverage points
- * from free-form notes so work can be systematized and continues after you stop.
+ * Surfaces tasks, recurring work, manual processes, and one-off efforts that can be turned into durable systems,
+ * automations, templates, or self-running processes so the work continues after the human stops.
+ * Directly serves the manifesto: "We believe software should continue working after we stop."
+ * "Build systems. Not tasks." Work Less. Live More.
  * Stub for now; later becomes real AI.
  *
  * Complements:
- * - leverage-extractor   → systems and compounding moves
- * - waste-extractor      → what to eliminate
- * - delegation-extractor → what to hand off
- * - progress-extractor   → where momentum already lives
- * - system-extractor     → the repeating structures that can own the work
+ * - automation-extractor → what can be automated
+ * - leverage-extractor   → high-return moves
+ * - freedom-extractor    → permanent capacity return
+ * - ease-extractor       → low-resistance paths
+ * - system-extractor     → the conversion of tasks into systems that compound without ongoing human effort
  */
 
 export interface SystemItem {
-  system: string;
-  kind?: 'process' | 'routine' | 'automation' | 'template' | 'pipeline' | 'ritual' | 'other';
-  leverage?: 'high' | 'medium' | 'low';
+  item: string;
+  type?: 'task' | 'recurring' | 'manual' | 'process' | 'unknown';
+  potential?: 'high' | 'medium' | 'low';
   note?: string;
 }
 
 export interface SystemResult {
   systems: SystemItem[];
+  gaps: string[];
 }
 
 export async function runSystemExtractor(input: string): Promise<SystemResult> {
@@ -30,7 +33,7 @@ export async function runSystemExtractor(input: string): Promise<SystemResult> {
 
   try {
     if (!input || input.trim().length < 20) {
-      throw new Error('Text is too short to extract systems');
+      throw new Error('Text is too short to extract system signals');
     }
 
     const lines = input
@@ -39,19 +42,21 @@ export async function runSystemExtractor(input: string): Promise<SystemResult> {
       .filter(s => s.length > 8);
 
     const systemPatterns = [
-      /\b(system|process|pipeline|workflow|routine|ritual|habit|template|playbook|sop|standard operating|recurring|every (day|week|month)|always do|repeatable|automat|framework|structure)\b/i,
-      /\b(build once|run forever|compounds?|scales?|reusable|can be automated|set and forget)\b/i,
-      /\b(checklist|cadence|loop|cycle|sequence that repeats)\b/i,
+      /\b(every time|each time|always have to|keep doing|manual|from scratch|reinvent|repeat)\b/i,
+      /\b(system|process|template|automation|workflow|routine that|runs itself|self-running)\b/i,
+      /\b(one-off|ad hoc|fire drill|context switch|rebuild)\b/i,
     ];
 
-    const processHints = /\b(process|workflow|pipeline|sop|standard)\b/i;
-    const routineHints = /\b(routine|ritual|habit|cadence|every (day|week|month))\b/i;
-    const autoHints = /\b(automat|set and forget|run forever)\b/i;
-    const templateHints = /\b(template|playbook|checklist|reusable)\b/i;
-    const highHints = /\b(compounds?|scales?|high leverage|build once|forever)\b/i;
-    const lowHints = /\b(minor|small|occasional)\b/i;
+    const taskHints = /\b(task|todo|do this|need to|have to)\b/i;
+    const recurringHints = /\b(every|weekly|daily|monthly|recurring|always|keep)\b/i;
+    const manualHints = /\b(manual|by hand|copy paste|retype|from scratch|reinvent)\b/i;
+    const processHints = /\b(process|workflow|steps|sequence|procedure)\b/i;
+    const highHints = /\b(every time|always|weekly|daily|hours|painful|must)\b/i;
+    const lowHints = /\b(once|sometimes|rare|occasional)\b/i;
+    const gapHints = /\b(no system|from scratch|manual every|reinvent the wheel|keep rebuilding|no template)\b/i;
 
     const systems: SystemItem[] = [];
+    const gaps: string[] = [];
 
     for (const line of lines) {
       const cleaned = line
@@ -60,52 +65,56 @@ export async function runSystemExtractor(input: string): Promise<SystemResult> {
         .trim();
       if (cleaned.length < 10) continue;
 
+      if (gapHints.test(cleaned) && !gaps.includes(cleaned)) {
+        gaps.push(cleaned);
+      }
+
       if (systemPatterns.some(p => p.test(cleaned))) {
-        let kind: SystemItem['kind'] = 'other';
-        if (processHints.test(cleaned)) kind = 'process';
-        else if (routineHints.test(cleaned)) kind = 'routine';
-        else if (autoHints.test(cleaned)) kind = 'automation';
-        else if (templateHints.test(cleaned)) kind = 'template';
+        let type: SystemItem['type'] = 'unknown';
+        if (taskHints.test(cleaned)) type = 'task';
+        else if (recurringHints.test(cleaned)) type = 'recurring';
+        else if (manualHints.test(cleaned)) type = 'manual';
+        else if (processHints.test(cleaned)) type = 'process';
 
-        let leverage: SystemItem['leverage'] = 'medium';
-        if (highHints.test(cleaned)) leverage = 'high';
-        else if (lowHints.test(cleaned)) leverage = 'low';
+        let potential: SystemItem['potential'] = 'medium';
+        if (highHints.test(cleaned)) potential = 'high';
+        else if (lowHints.test(cleaned)) potential = 'low';
 
-        if (!systems.some(s => s.system === cleaned)) {
+        if (!systems.some(s => s.item === cleaned)) {
           systems.push({
-            system: cleaned,
-            kind,
-            leverage,
+            item: cleaned,
+            type,
+            potential,
             note:
-              kind === 'automation'
-                ? 'Candidate to own the work after you stop'
-                : kind === 'process' || kind === 'pipeline'
-                  ? 'Candidate to document and harden into a repeatable system'
-                  : kind === 'routine' || kind === 'ritual'
-                    ? 'Candidate to protect as a high-signal cadence'
-                    : kind === 'template'
-                      ? 'Candidate to reuse and stop reinventing'
-                      : 'Candidate for systematization so it compounds',
+              type === 'task'
+                ? 'Task that can become a system — convert once so it no longer requires human initiation'
+                : type === 'recurring'
+                  ? 'Recurring work — systemize so it continues without repeated human effort'
+                  : type === 'manual'
+                    ? 'Manual process — template or automate so capacity is not consumed by repetition'
+                    : type === 'process'
+                      ? 'Process candidate — make it self-running or low-maintenance so work continues after you stop'
+                      : 'System opportunity — turn the task into something that compounds without ongoing attention',
           });
         }
       }
     }
 
     if (systems.length === 0) {
-      for (const line of lines.slice(0, 3)) {
+      gaps.push('No explicit system or recurring-task signals found — work may still be tasks instead of systems that continue after you stop');
+      for (const line of lines.slice(0, 2)) {
         if (line.length < 140) {
           systems.push({
-            system: line,
-            kind: 'other',
-            leverage: 'medium',
-            note: 'Candidate for system review — can this become a repeatable structure?',
+            item: line,
+            type: 'unknown',
+            potential: 'medium',
+            note: 'Candidate for systemization — convert the task so capacity returns permanently to living more',
           });
         }
       }
     }
 
     const duration = Date.now() - start;
-
     logUsage({
       capabilityId: 'system-extractor',
       success: true,
@@ -113,10 +122,9 @@ export async function runSystemExtractor(input: string): Promise<SystemResult> {
       inputSize: input.length,
     });
 
-    return { systems };
+    return { systems, gaps };
   } catch (error: any) {
     const duration = Date.now() - start;
-
     logUsage({
       capabilityId: 'system-extractor',
       success: false,
@@ -124,7 +132,6 @@ export async function runSystemExtractor(input: string): Promise<SystemResult> {
       error: error.message,
       inputSize: input?.length || 0,
     });
-
     throw error;
   }
 }

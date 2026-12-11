@@ -1,23 +1,12 @@
+
+## v2.5 — 2026-12-11
+- Added **System Extractor** capability (productivity category)
+  - Surfaces tasks, recurring work, manual processes, and one-off efforts that can be converted into durable systems, templates, or self-running processes
+  - Full usage logging for self-improvement loop
+  - Wired into capability registry
+  - Complements automation-extractor, leverage-extractor, freedom-extractor, and ease-extractor
+- Direct progress toward the manifesto: software should continue working after we stop. Build systems. Not tasks. Work Less. Live More.
 # Changelog
-
-## v2.6 — 2026-10-01
-- Added **Presence Extractor** capability (productivity category)
-  - Surfaces people, play, body, place, and unstructured time from free-form notes
-  - Full usage logging for self-improvement loop
-  - Registered in capabilities/registry/index.ts
-  - Route module at backend/routes/presence.ts (`POST /api/capabilities/presence-extractor`)
-  - Intent keywords: presence, live more, family, friends, play, hobby, unscheduled, margin, phone down, no time for
-  - Complements reclaim (hours back), freedom (autonomy), rhythm (pace), energy (restoration), and boundary (protection) with presence (where the hours go)
-- Direct progress toward "Work Less. Live More." — living more becomes a named destination instead of leftover time
-
-## v2.5 — 2026-09-15
-- Added **Habit Extractor** capability (productivity category)
-  - Surfaces recurring behaviors, routines, and patterns from free-form notes
-  - Full usage logging for self-improvement loop
-  - Wired into capability registry + API route + intent classifier signals
-  - Complements leverage (systems that keep working) and energy (drains/restoratives) with habit (recurring loops that compound or consume)
-- Quantum Core version bump to 2.9.0
-- Direct progress toward "Work Less. Live More." — habits become visible so they can be systemized, automated, or dropped
 
 ## v2.4 — 2026-09-09
 - Added **Clarity Extractor** capability (productivity category)

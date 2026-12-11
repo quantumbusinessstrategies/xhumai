@@ -1,30 +1,18 @@
 # Capabilities
 
-Every capability is an asset.
-Every asset compounds.
+Every capability is an asset. Every asset compounds.
 
-## Live
+## Live (stub / logging)
 
-| ID | Name | Category | Status |
-|----|------|----------|--------|
-| completion-extractor | Completion Extractor | productivity | stub (logging live) |
-| yield-extractor | Yield Extractor | productivity | stub (logging live) |
-| flow-extractor | Flow Extractor | productivity | stub (logging live) |
-| recovery-extractor | Recovery Extractor | productivity | stub (logging live) |
-| play-extractor | Play Extractor | productivity | stub (logging live) |
+system-extractor — System Extractor: surface tasks, recurring work, and manual processes that can be turned into durable systems so the work continues after you stop. Build systems. Not tasks.
+
+breath-extractor — Breath Extractor: surface breathing practices and pauses that restore capacity so reclaimed hours can be lived.
+
+freedom-extractor — Freedom Extractor: surface decisions, systems, and moves that increase autonomy, reduce recurring work, or expand future optionality so capacity permanently returns to living more.
+
+(Full list of ~60+ extractors lives in capabilities/ and is registered in capabilities/registry/index.ts. Stubs are intentional; real models later.)
 
 ## Design Rules
-
-1. Every capability logs usage (success/fail, duration, input size).
-2. Stubs are intentional — they prove the pipeline before real models.
-3. New capabilities are registered in `capabilities/registry/index.ts`.
-4. Intent classifier routes natural language toward the right capability.
-5. The system observes itself so agents can later improve and expand it.
-
-## How they compound
-
-- **Completion Extractor** → open loops stop taxing attention
-- **Yield Extractor** → further investment stops where returns diminish
-- **Flow Extractor** → reclaimed capacity invested in effortless engagement
-- **Recovery Extractor** → reclaimed capacity invested in restoration so living more is sustainable
-- **Play Extractor** → reclaimed capacity invested in curiosity and non-productive joy so living more is not only recovery or flow
+1. Every capability logs usage.
+2. New capabilities are registered in capabilities/registry/index.ts.
+3. Intent classifier routes natural language toward the right capability.
