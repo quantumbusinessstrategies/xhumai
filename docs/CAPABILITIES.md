@@ -8,6 +8,8 @@ breath-extractor — Breath Extractor: surface breathing practices and pauses th
 
 freedom-extractor — Freedom Extractor: surface decisions, systems, and moves that increase autonomy, reduce recurring work, or expand future optionality so capacity permanently returns to living more.
 
+silence-extractor — Silence Extractor: surface spaces of silence, quiet, and non-stimulation so reclaimed capacity can be inhabited without refilling it, allowing living more to arrive.
+
 (Full list of ~60+ extractors lives in capabilities/ and is registered in capabilities/registry/index.ts. Stubs are intentional; real models later.)
 
 ## Design Rules

@@ -86,4 +86,14 @@ export const capabilities: Capability[] = [
     inputSchema: { type: "text" },
     outputSchema: { type: "object", properties: { freedoms: "array" } }
   }
+  ,
+  {
+    id: "silence-extractor",
+    name: "Silence Extractor",
+    description: "Surface spaces of silence, quiet, non-stimulation, and absence of input so reclaimed capacity can be inhabited without immediately filling it with more content, work, or noise, allowing true living more to arrive.",
+    category: "productivity",
+    endpoint: "/api/capabilities/silence-extractor",
+    inputSchema: { type: "text" },
+    outputSchema: { type: "object", properties: { silences: "array", gaps: "string[]" } }
+  }
 ];
