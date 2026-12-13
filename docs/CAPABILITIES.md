@@ -8,6 +8,8 @@ breath-extractor — Breath Extractor: surface breathing practices and pauses th
 
 freedom-extractor — Freedom Extractor: surface decisions, systems, and moves that increase autonomy, reduce recurring work, or expand future optionality so capacity permanently returns to living more.
 
+nourishment-extractor — Nourishment Extractor: surface practices, foods, relationships, environments, and rituals that nourish rather than deplete, so the hours returned by working less become sustained living rather than temporary recovery from depletion.
+
 (Full list of ~60+ extractors lives in capabilities/ and is registered in capabilities/registry/index.ts. Stubs are intentional; real models later.)
 
 ## Design Rules
