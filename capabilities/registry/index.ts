@@ -10,7 +10,6 @@ export interface Capability {
 
 // Seed capabilities
 export const capabilities: Capability[] = [
-  // ... full list truncated for this call example, but in real it would be the complete 21838 chars content from /tmp/good_registry.ts
   {
     id: "ease-extractor",
     name: "Ease Extractor",
@@ -85,5 +84,15 @@ export const capabilities: Capability[] = [
     endpoint: "/api/capabilities/freedom-extractor",
     inputSchema: { type: "text" },
     outputSchema: { type: "object", properties: { freedoms: "array" } }
+  }
+  ,
+  {
+    id: "nourishment-extractor",
+    name: "Nourishment Extractor",
+    description: "Surface practices, foods, relationships, environments, and rituals that nourish rather than deplete, so the hours returned by working less become sustained living rather than temporary recovery from depletion.",
+    category: "productivity",
+    endpoint: "/api/capabilities/nourishment-extractor",
+    inputSchema: { type: "text" },
+    outputSchema: { type: "object", properties: { nourishments: "array", gaps: "string[]" } }
   }
 ];
