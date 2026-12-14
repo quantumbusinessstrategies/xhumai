@@ -86,4 +86,14 @@ export const capabilities: Capability[] = [
     inputSchema: { type: "text" },
     outputSchema: { type: "object", properties: { freedoms: "array" } }
   }
+  ,
+  {
+    id: "completion-extractor",
+    name: "Completion Extractor",
+    description: "Surface open loops, unfinished commitments, dangling threads, and incomplete cycles so they stop taxing attention and capacity returns to living more.",
+    category: "productivity",
+    endpoint: "/api/capabilities/completion-extractor",
+    inputSchema: { type: "text" },
+    outputSchema: { type: "object", properties: { completions: "array", gaps: "string[]" } }
+  }
 ];
