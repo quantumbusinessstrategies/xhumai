@@ -10,6 +10,8 @@ freedom-extractor — Freedom Extractor: surface decisions, systems, and moves t
 
 completion-extractor — Completion Extractor: surface open loops, unfinished commitments, dangling threads, and incomplete cycles so they stop taxing attention and capacity returns to living more.
 
+ritual-extractor — Ritual Extractor: surface personal rituals, transition practices, and intentional non-work markers that cleanly separate work from life so reclaimed capacity returns to living more instead of residual work mode.
+
 (Full list of ~60+ extractors lives in capabilities/ and is registered in capabilities/registry/index.ts. Stubs are intentional; real models later.)
 
 ## Design Rules
