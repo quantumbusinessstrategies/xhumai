@@ -95,5 +95,14 @@ export const capabilities: Capability[] = [
     endpoint: "/api/capabilities/completion-extractor",
     inputSchema: { type: "text" },
     outputSchema: { type: "object", properties: { completions: "array", gaps: "string[]" } }
+  },
+  {
+    id: "ritual-extractor",
+    name: "Ritual Extractor",
+    description: "Surface personal rituals, transition practices, and intentional non-work markers that cleanly separate work from life so reclaimed capacity returns to living more instead of residual work mode.",
+    category: "productivity",
+    endpoint: "/api/capabilities/ritual-extractor",
+    inputSchema: { type: "text" },
+    outputSchema: { type: "object", properties: { rituals: "array", gaps: "string[]" } }
   }
 ];
