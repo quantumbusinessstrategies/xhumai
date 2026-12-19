@@ -104,5 +104,14 @@ export const capabilities: Capability[] = [
     endpoint: "/api/capabilities/ritual-extractor",
     inputSchema: { type: "text" },
     outputSchema: { type: "object", properties: { rituals: "array", gaps: "string[]" } }
+  },
+  {
+    id: "presence-extractor",
+    name: "Presence Extractor",
+    description: "Surface moments, activities, relationships, and conditions that create presence, aliveness, and actual living so reclaimed capacity is invested in living more rather than residual work or deferred intention",
+    category: "productivity",
+    endpoint: "/api/capabilities/presence-extractor",
+    inputSchema: { type: "text" },
+    outputSchema: { type: "object", properties: { presence: "array" } }
   }
 ];
