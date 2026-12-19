@@ -12,6 +12,8 @@ completion-extractor — Completion Extractor: surface open loops, unfinished co
 
 ritual-extractor — Ritual Extractor: surface personal rituals, transition practices, and intentional non-work markers that cleanly separate work from life so reclaimed capacity returns to living more instead of residual work mode.
 
+presence-extractor — Presence Extractor: surface moments, activities, relationships, and conditions that create presence, aliveness, and actual living so reclaimed capacity is invested in living more rather than residual work or deferred intention.
+
 (Full list of ~60+ extractors lives in capabilities/ and is registered in capabilities/registry/index.ts. Stubs are intentional; real models later.)
 
 ## Design Rules
