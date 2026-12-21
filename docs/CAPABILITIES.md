@@ -12,7 +12,7 @@ completion-extractor — Completion Extractor: surface open loops, unfinished co
 
 ritual-extractor — Ritual Extractor: surface personal rituals, transition practices, and intentional non-work markers that cleanly separate work from life so reclaimed capacity returns to living more instead of residual work mode.
 
-present-extractor — Presence Extractor: surface moments, activities, relationships, and conditions that create presence, aliveness, and actual living so reclaimed capacity is invested in living more rather than residual work or deferred intention.
+presentce-extractor — Presence Extractor: surface moments, activities, relationships, and conditions that create presence, aliveness, and actual living so reclaimed capacity is invested in living more rather than residual work or deferred intention.
 
 nourishment-extractor — Nourishment Extractor: surface what nourishes the person (relationships, nature, creative acts, beauty, rest, and other sources of genuine replenishment) so reclaimed capacity is invested in actual living more rather than default activity or residual work mode.
 
