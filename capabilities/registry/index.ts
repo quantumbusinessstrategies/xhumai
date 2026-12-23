@@ -125,4 +125,14 @@ export const capabilities: Capability[] = [
     inputSchema: { type: "text" },
     outputSchema: { type: "object", properties: { leisures: "array", gaps: "string[]" } }
   }
+  ,
+  {
+    id: "laughter-extractor",
+    name: "Laughter Extractor",
+    description: "Surface moments of laughter, humor, lightness, shared joy, and playful irreverence so reclaimed capacity is invested in actual aliveness rather than residual seriousness or work mode.",
+    category: "productivity",
+    endpoint: "/api/capabilities/laughter-extractor",
+    inputSchema: { type: "text" },
+    outputSchema: { type: "object", properties: { laughters: "array", gaps: "string[]" } }
+  }
 ];
