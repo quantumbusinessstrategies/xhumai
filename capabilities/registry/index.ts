@@ -133,4 +133,14 @@ export const capabilities: Capability[] = [
     inputSchema: { type: "text" },
     outputSchema: { type: "object", properties: { stillnesses: "array", gaps: "string[]" } }
   }
+  ,
+  {
+    id: "restoration-extractor",
+    name: "Restoration Extractor",
+    description: "Surface practices, environments, relationships, and sequences that restore the person so reclaimed capacity is actually renewed rather than remaining residual fatigue, enabling sustainable living more",
+    category: "productivity",
+    endpoint: "/api/capabilities/restoration-extractor",
+    inputSchema: { type: "text" },
+    outputSchema: { type: "object", properties: { restorations: "array", gaps: "string[]" } }
+  }
 ];
