@@ -18,6 +18,8 @@ nourishment-extractor — Nourishment Extractor: surface what nourishes the pers
 
 stillness-extractor — Stillness Extractor: surface opportunities for stillness, silence, non-doing, and deliberate pause so reclaimed capacity is invested in actual rest and presence rather than residual activity or deferred living.
 
+restoration-extractor — Restoration Extractor: surface practices, environments, relationships, and sequences that restore the person so reclaimed capacity is actually renewed rather than remaining residual fatigue.
+
 (Full list of ~60+ extractors lives in capabilities/ and is registered in capabilities/registry/index.ts. Stubs are intentional; real models later.)
 
 ## Design Rules
