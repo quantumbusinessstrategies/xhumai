@@ -145,4 +145,14 @@ export const capabilities: Capability[] = [
     inputSchema: { type: "text" },
     outputSchema: { type: "object", properties: { awes: "array", gaps: "string[]" } }
   }
+  ,
+  {
+    id: "adventure-extractor",
+    name: "Adventure Extractor",
+    description: "Surface opportunities for adventure, novelty, exploration, and stepping outside routine so reclaimed capacity is invested in actual living more rather than familiar filling or residual productivity.",
+    category: "productivity",
+    endpoint: "/api/capabilities/adventure-extractor",
+    inputSchema: { type: "text" },
+    outputSchema: { type: "object", properties: { adventures: "array", gaps: "string[]" } }
+  }
 ];
