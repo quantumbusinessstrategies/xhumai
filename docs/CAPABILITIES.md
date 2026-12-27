@@ -15,7 +15,10 @@ ritual-extractor — Ritual Extractor: surface personal rituals, transition prac
 stillness-extractor — Stillness Extractor: surface intentional stillness, quiet, non-doing, and spaces free of input so reclaimed capacity is not immediately refilled and can actually be lived.
 
 leisure-extractor — Leisure Extractor: surface intentional leisure, play, recreation, and non-productive activities that invest reclaimed capacity in actual living so hours are not refilled with more work.
+
 awe-extractor — Awe Extractor: surface moments, environments, and experiences that evoke awe, wonder, and expansive aliveness so reclaimed capacity is invested in actual living more rather than residual productivity or default stimulation.
+
+adventure-extractor — Adventure Extractor: surface opportunities for adventure, novelty, exploration, and stepping outside routine so reclaimed capacity is invested in actual living more rather than familiar filling or residual productivity.
 
 (Full list of ~60+ extractors lives in capabilities/ and is registered in capabilities/registry/index.ts. Stubs are intentional; real models later.)
 
