@@ -20,6 +20,8 @@ awe-extractor — Awe Extractor: surface moments, environments, and experiences 
 
 adventure-extractor — Adventure Extractor: surface opportunities for adventure, novelty, exploration, and stepping outside routine so reclaimed capacity is invested in actual living more rather than familiar filling or residual productivity.
 
+nature-extractor — Nature Extractor: surface opportunities for nature, outdoors, elements, weather, plants, animals, and natural rhythms so reclaimed capacity is invested in actual living more through connection to the living world rather than residual indoor work or default digital stimulation.
+
 (Full list of ~60+ extractors lives in capabilities/ and is registered in capabilities/registry/index.ts. Stubs are intentional; real models later.)
 
 ## Design Rules
