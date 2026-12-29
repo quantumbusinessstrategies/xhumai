@@ -155,4 +155,14 @@ export const capabilities: Capability[] = [
     inputSchema: { type: "text" },
     outputSchema: { type: "object", properties: { adventures: "array", gaps: "string[]" } }
   }
+  ,
+  {
+    id: "nature-extractor",
+    name: "Nature Extractor",
+    description: "Surface opportunities for nature, outdoors, elements, weather, plants, animals, and natural rhythms so reclaimed capacity is invested in actual living more through connection to the living world rather than residual indoor work or default digital stimulation.",
+    category: "productivity",
+    endpoint: "/api/capabilities/nature-extractor",
+    inputSchema: { type: "text" },
+    outputSchema: { type: "object", properties: { natures: "array", gaps: "string[]" } }
+  }
 ];
