@@ -22,6 +22,8 @@ restoration-extractor — Restoration Extractor: surface practices, environments
 
 spontaneity-extractor — Spontaneity Extractor: surface opportunities for spontaneous, unplanned living, serendipity, and open windows so reclaimed capacity becomes actual living more instead of optimized or pre-filled time.
 
+beauty-extractor — Beauty Extractor: surface sources of beauty, aesthetic appreciation, natural or crafted loveliness, and moments of sensory delight so reclaimed capacity is invested in actual living more rather than residual work or abstract optimization.
+
 (Full list of ~60+ extractors lives in capabilities/ and is registered in capabilities/registry/index.ts. Stubs are intentional; real models later.)
 
 ## Design Rules
