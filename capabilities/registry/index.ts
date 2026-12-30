@@ -153,4 +153,14 @@ export const capabilities: Capability[] = [
     inputSchema: { type: "text" },
     outputSchema: { type: "object", properties: { spontaneities: "array", gaps: "string[]" } }
   }
+  ,
+  {
+    id: "beauty-extractor",
+    name: "Beauty Extractor",
+    description: "Surface sources of beauty, aesthetic appreciation, natural or crafted loveliness, and moments of sensory delight so reclaimed capacity is invested in actual living more rather than residual work or abstract optimization",
+    category: "productivity",
+    endpoint: "/api/capabilities/beauty-extractor",
+    inputSchema: { type: "text" },
+    outputSchema: { type: "object", properties: { beauties: "array", gaps: "string[]" } }
+  }
 ];
