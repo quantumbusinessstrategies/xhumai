@@ -22,6 +22,8 @@ adventure-extractor — Adventure Extractor: surface opportunities for adventure
 
 nature-extractor — Nature Extractor: surface opportunities for nature, outdoors, elements, weather, plants, animals, and natural rhythms so reclaimed capacity is invested in actual living more through connection to the living world rather than residual indoor work or default digital stimulation.
 
+simplicity-extractor — Simplicity Extractor: surface unnecessary complexity, over-engineering, process bloat, and simplification opportunities so less work is required and capacity permanently returns to living more.
+
 (Full list of ~60+ extractors lives in capabilities/ and is registered in capabilities/registry/index.ts. Stubs are intentional; real models later.)
 
 ## Design Rules
