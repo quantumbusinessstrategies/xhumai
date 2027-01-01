@@ -24,6 +24,8 @@ nature-extractor — Nature Extractor: surface opportunities for nature, outdoor
 
 simplicity-extractor — Simplicity Extractor: surface unnecessary complexity, over-engineering, process bloat, and simplification opportunities so less work is required and capacity permanently returns to living more.
 
+beauty-extractor — Beauty Extractor: surface moments, environments, objects, and experiences of beauty, aesthetics, and sensory pleasure so reclaimed capacity is invested in actual appreciation and living more rather than residual productivity or default stimulation.
+
 (Full list of ~60+ extractors lives in capabilities/ and is registered in capabilities/registry/index.ts. Stubs are intentional; real models later.)
 
 ## Design Rules
