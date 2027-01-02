@@ -22,6 +22,8 @@ restoration-extractor — Restoration Extractor: surface practices, environments
 
 spontaneity-extractor — Spontaneity Extractor: surface opportunities for spontaneous, unplanned living, serendipity, and open windows so reclaimed capacity becomes actual living more instead of optimized or pre-filled time.
 
+nature-extractor — Nature Extractor: surface time outdoors, walking, sky, water, trees, weather, and direct contact with the non-human living world so reclaimed capacity is invested in actual living more rather than remaining indoor residual work or screen time.
+
 (Full list of ~60+ extractors lives in capabilities/ and is registered in capabilities/registry/index.ts. Stubs are intentional; real models later.)
 
 ## Design Rules
